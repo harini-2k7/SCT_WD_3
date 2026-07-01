@@ -1,0 +1,337 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Trebuchet MS', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(
+        135deg,
+        #8fd3ff,
+        #d9f3ff
+    );
+    transition:0.4s;
+}
+
+.container{
+    width:90%;
+    max-width:500px;
+    text-align:center;
+    padding:25px;
+}
+
+h1{
+    color:#ff4d4d;
+    margin-bottom:20px;
+    text-shadow:2px 2px white;
+}
+
+.mode-selection{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+button{
+    border:none;
+    padding:12px 18px;
+    border-radius:15px;
+    cursor:pointer;
+    font-weight:bold;
+    font-size:15px;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+}
+
+#pvpBtn{
+    background:#ffd93d;
+}
+
+#aiBtn{
+    background:#6bcB77;
+}
+
+.scoreboard{
+    display:flex;
+    justify-content:space-around;
+    background:white;
+    padding:12px;
+    border-radius:15px;
+    margin-bottom:20px;
+    font-size:18px;
+    font-weight:bold;
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
+}
+
+#status{
+    margin-bottom:15px;
+    color:#333;
+}
+
+.board{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin:20px auto;
+}
+
+.cell{
+    aspect-ratio:1;
+    background:white;
+    border-radius:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:3rem;
+    cursor:pointer;
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+    transition:0.3s;
+}
+
+.cell:hover{
+    transform:scale(1.05);
+}
+
+.controls{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+#restartBtn{
+    background:#ff6b6b;
+    color:white;
+}
+
+#themeBtn{
+    background:#4d96ff;
+    color:white;
+}
+
+.winner{
+    animation:glow 1s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        box-shadow:0 0 10px gold;
+    }
+    to{
+        box-shadow:0 0 25px orange;
+        transform:scale(1.08);
+    }
+}
+
+/* Dark Mode */
+
+.dark{
+    background:linear-gradient(
+        135deg,
+        #111,
+        #2b2b2b
+    );
+}
+
+.dark h1{
+    color:#ffd93d;
+}
+
+.dark #status{
+    color:white;
+}
+
+.dark .scoreboard{
+    background:#333;
+    color:white;
+}
+
+.dark .cell{
+    background:#444;
+    color:white;
+}
+
+@media(max-width:600px){
+
+    h1{
+        font-size:2rem;
+    }
+
+    .cell{
+        font-size:2.5rem;
+    }
+
+    button{
+        width:100%;
+    }
+
+    .controls{
+        flex-direction:column;
+    }
+}
+/* =========================
+   Cartoon Background
+========================= */
+
+.sky{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:-1;
+}
+
+/* Sun */
+
+.sun{
+    position:absolute;
+    top:40px;
+    right:50px;
+
+    width:100px;
+    height:100px;
+
+    background:#ffd93d;
+    border-radius:50%;
+
+    box-shadow:0 0 50px #ffd93d;
+
+    animation:sunFloat 4s ease-in-out infinite;
+}
+
+@keyframes sunFloat{
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+/* Clouds */
+
+.cloud{
+    position:absolute;
+    background:white;
+
+    width:140px;
+    height:60px;
+
+    border-radius:50px;
+}
+
+.cloud::before,
+.cloud::after{
+    content:"";
+    position:absolute;
+    background:white;
+    border-radius:50%;
+}
+
+.cloud::before{
+    width:70px;
+    height:70px;
+    top:-30px;
+    left:20px;
+}
+
+.cloud::after{
+    width:90px;
+    height:90px;
+    top:-45px;
+    right:15px;
+}
+
+.cloud1{
+    top:70px;
+    left:-200px;
+
+    animation:
+    moveCloud 45s linear infinite;
+}
+
+.cloud2{
+    top:170px;
+    left:-300px;
+
+    transform:scale(.8);
+
+    animation:
+    moveCloud 55s linear infinite;
+}
+
+.cloud3{
+    top:260px;
+    left:-250px;
+
+    transform:scale(1.1);
+
+    animation:
+    moveCloud 65s linear infinite;
+}
+
+@keyframes moveCloud{
+
+    from{
+        transform:translateX(0);
+    }
+
+    to{
+        transform:translateX(1600px);
+    }
+}
+
+/* Grass */
+
+.grass{
+    position:absolute;
+    bottom:0;
+    left:0;
+
+    width:100%;
+    height:130px;
+
+    background:
+    linear-gradient(
+        to top,
+        #4caf50,
+        #6bcB77
+    );
+}
+
+/* Flowers */
+
+.grass::before{
+    content:
+    "";
+
+    position:absolute;
+    width:100%;
+
+    bottom:20px;
+    left:0;
+
+    text-align:center;
+
+    font-size:28px;
+
+    animation:
+    sway 4s ease-in-out infinite;
+}
+
+@keyframes sway{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-6px);
+    }
+}
